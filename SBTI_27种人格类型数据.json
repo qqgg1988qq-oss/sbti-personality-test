@@ -1,0 +1,239 @@
+{
+  "metadata": {
+    "name": "SBTI Personality Types",
+    "description": "Social Behavioral Type Indicator - 27 personality types",
+    "version": "1.0",
+    "total_types": 27,
+    "standard_types": 25,
+    "special_types": 2
+  },
+  "dimension_format": {
+    "description": "15 dimensions in 5 groups of 3",
+    "levels": {
+      "H": "High",
+      "M": "Medium",
+      "L": "Low"
+    },
+    "pattern": "XXX-XXX-XXX-XXX-XXX"
+  },
+  "types": [
+    {
+      "code": "CTRL",
+      "cn_name": "拿捏者",
+      "pattern": "HHH-HMH-MHH-HHH-MHM",
+      "intro": "怎么样，被我拿捏了吧？",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "ATM-er",
+      "cn_name": "送钱者",
+      "pattern": "HHH-HHM-HHH-HMH-MHL",
+      "intro": "你以为我很有钱吗？",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "Dior-s",
+      "cn_name": "雕丝",
+      "pattern": "MHM-MMH-MHM-HMH-LHL",
+      "intro": "等着我逆袭。",
+      "category": "standard",
+      "rarity": "common"
+    },
+    {
+      "code": "BOSS",
+      "cn_name": "领导者",
+      "pattern": "HHH-HMH-MMH-HHH-LHL",
+      "intro": "方向盘给我，我来开。",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "THAN-K",
+      "cn_name": "感恩者",
+      "pattern": "MHM-HMM-HHM-MMH-MHL",
+      "intro": "我感谢苍天！我感谢大地！",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "OH-NO",
+      "cn_name": "哦不人",
+      "pattern": "HHL-LMH-LHH-HHM-LHL",
+      "intro": "哦不！我怎么会是这个人格？！",
+      "category": "standard",
+      "rarity": "common"
+    },
+    {
+      "code": "GOGO",
+      "cn_name": "行者",
+      "pattern": "HHM-HMH-MMH-HHH-MHM",
+      "intro": "gogogo~出发咯",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "SEXY",
+      "cn_name": "尤物",
+      "pattern": "HMH-HHL-HMM-HMM-HLH",
+      "intro": "您就是天生的尤物！",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "LOVE-R",
+      "cn_name": "多情者",
+      "pattern": "MLH-LHL-HLH-MLM-MLH",
+      "intro": "爱意太满，现实显得有点贫瘠。",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "MUM",
+      "cn_name": "妈妈",
+      "pattern": "MMH-MHL-HMM-LMM-HLL",
+      "intro": "或许...我可以叫你妈妈吗？",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "FAKE",
+      "cn_name": "伪人",
+      "pattern": "HLM-MML-MLM-MLM-HLH",
+      "intro": "已经，没有人类了。",
+      "category": "standard",
+      "rarity": "common"
+    },
+    {
+      "code": "OJBK",
+      "cn_name": "无所谓人",
+      "pattern": "MMH-MMM-HML-LMM-MML",
+      "intro": "我说随便，是真的随便。",
+      "category": "standard",
+      "rarity": "common"
+    },
+    {
+      "code": "MALO",
+      "cn_name": "吗喽",
+      "pattern": "MLH-MHM-MLH-MLH-LMH",
+      "intro": "人生是个副本，而我只是一只吗喽。",
+      "category": "standard",
+      "rarity": "common"
+    },
+    {
+      "code": "JOKE-R",
+      "cn_name": "小丑",
+      "pattern": "LLH-LHL-LML-LLL-MLM",
+      "intro": "原来我们都是小丑。",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "WOC!",
+      "cn_name": "握草人",
+      "pattern": "HHL-HMH-MMH-HHM-LHH",
+      "intro": "woc，我怎么是这个人格？",
+      "category": "standard",
+      "rarity": "common"
+    },
+    {
+      "code": "THIN-K",
+      "cn_name": "思考者",
+      "pattern": "HHL-HMH-MLH-MHM-LHH",
+      "intro": "已深度思考100s。",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "SHIT",
+      "cn_name": "愤世者",
+      "pattern": "HHL-HLH-LMM-HHM-LHH",
+      "intro": "这个世界，构石一坨。",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "ZZZZ",
+      "cn_name": "装死者",
+      "pattern": "MHL-MLH-LML-MML-LHM",
+      "intro": "我没死，我只是在睡觉。",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "POOR",
+      "cn_name": "贫困者",
+      "pattern": "HHL-MLH-LMH-HHH-LHL",
+      "intro": "我穷，但我很专。",
+      "category": "standard",
+      "rarity": "common"
+    },
+    {
+      "code": "MONK",
+      "cn_name": "僧人",
+      "pattern": "HHL-LLH-LLM-MML-LHM",
+      "intro": "没有那种世俗的欲望。",
+      "category": "standard",
+      "rarity": "common"
+    },
+    {
+      "code": "IMSB",
+      "cn_name": "愚者",
+      "pattern": "LLM-LMM-LLL-LLL-MLM",
+      "intro": "认真的么？我真的是sb么？",
+      "category": "standard",
+      "rarity": "ultra_rare"
+    },
+    {
+      "code": "SOLO",
+      "cn_name": "孤儿",
+      "pattern": "LML-LLH-LHL-LML-LHM",
+      "intro": "我哭了，我怎么会是孤儿？",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "FUCK",
+      "cn_name": "草者",
+      "pattern": "MLL-LHL-LLM-MLL-HLH",
+      "intro": "wtf?！这是什么人格？",
+      "category": "standard",
+      "rarity": "ultra_rare"
+    },
+    {
+      "code": "DEAD",
+      "cn_name": "死者",
+      "pattern": "LLL-LLM-LML-LLL-LHM",
+      "intro": "我，还活着吗？",
+      "category": "standard",
+      "rarity": "ultra_rare"
+    },
+    {
+      "code": "IMFW",
+      "cn_name": "废物",
+      "pattern": "LLH-LHL-LML-LLL-MLL",
+      "intro": "我真的...是废物吗？",
+      "category": "standard",
+      "rarity": "rare"
+    },
+    {
+      "code": "HHHH",
+      "cn_name": "傻乐者",
+      "pattern": null,
+      "intro": "哈哈哈哈哈哈。",
+      "category": "special",
+      "subtype": "fallback",
+      "trigger": "best_match_similarity < 60%"
+    },
+    {
+      "code": "DRUNK",
+      "cn_name": "酒鬼",
+      "pattern": null,
+      "intro": "烈酒烧喉，不得不醉。",
+      "category": "special",
+      "subtype": "hidden",
+      "trigger": "drink_gate_q2 == 2"
+    }
+  ]
+}

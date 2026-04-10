@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBTI 人格测试 - MBTI已经过时了</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 首页 -->
+        <section id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <div class="pixel-decoration top-left">◢</div>
+                <div class="pixel-decoration top-right">◣</div>
+                <div class="pixel-decoration bottom-left">◥</div>
+                <div class="pixel-decoration bottom-right">◤</div>
+
+                <h1 class="pixel-title">
+                    <span class="title-letter">S</span>
+                    <span class="title-letter">B</span>
+                    <span class="title-letter">T</span>
+                    <span class="title-letter">I</span>
+                </h1>
+                <h2 class="pixel-subtitle">人格测试</h2>
+
+                <div class="tagline">
+                    <span class="blinking-cursor">▌</span>
+                    <span>MBTI已经过时，SBTI来了</span>
+                </div>
+
+                <div class="welcome-card pixel-border">
+                    <p class="welcome-desc">
+                        基于 <strong>5大模型 · 15维度</strong> 的深度测评<br>
+                        测出你真正的隐藏人格
+                    </p>
+                    <div class="features">
+                        <div class="feature-item">
+                            <span class="feature-icon">▸</span>
+                            <span>27种独特人格类型</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">▸</span>
+                            <span>隐藏酒鬼人格触发</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">▸</span>
+                            <span>傻乐者兜底机制</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-btn" class="pixel-btn primary">
+                    <span class="btn-text">开始测试</span>
+                    <span class="btn-arrow">▶</span>
+                </button>
+
+                <div class="author-info">
+                    <span class="pixel-label">BY</span>
+                    <span class="author-name">B站UP主@蛆肉儿串儿 原创</span>
+                </div>
+
+                <p class="disclaimer">
+                    ※ 本测试仅供娱乐，别拿它当诊断、面试、相亲、分手、招魂、算命或人生判决书
+                </p>
+            </div>
+        </section>
+
+        <!-- 测试页 -->
+        <section id="quiz-screen" class="screen">
+            <div class="quiz-header">
+                <div class="progress-container">
+                    <div class="progress-bar pixel-border">
+                        <div id="progress-fill" class="progress-fill"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span id="current-num">01</span>
+                        <span class="separator">/</span>
+                    <span id="total-num">30</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-content">
+                <div id="question-card" class="question-card pixel-border">
+                    <div class="question-number">QUESTION <span id="q-num">01</span></div>
+                    <p id="question-text" class="question-text"></p>
+                </div>
+
+                <div id="options-container" class="options-container">
+                    <!-- 选项动态生成 -->
+                </div>
+            </div>
+
+            <div class="quiz-nav">
+                <button id="prev-btn" class="pixel-btn nav-btn" disabled>
+                    <span class="nav-arrow">◀</span>
+                    <span>上一题</span>
+                </button>
+                <button id="next-btn" class="pixel-btn nav-btn" disabled>
+                    <span>下一题</span>
+                    <span class="nav-arrow">▶</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- 加载中 -->
+        <section id="loading-screen" class="screen">
+            <div class="loading-content">
+                <div class="pixel-spinner">
+                    <div class="spinner-frame">◰</div>
+                    <div class="spinner-frame">◳</div>
+                    <div class="spinner-frame">◲</div>
+                    <div class="spinner-frame">◱</div>
+                </div>
+                <p class="loading-text">正在分析你的人格...</p>
+                <p class="loading-sub">计算15维度向量 | 匹配27种类型</p>
+            </div>
+        </section>
+
+        <!-- 结果页 -->
+        <section id="result-screen" class="screen">
+            <div class="result-content">
+                <div class="result-header">
+                    <div class="result-badge pixel-border">
+                        <span id="result-code">CTRL</span>
+                    </div>
+                    <h2 id="result-name" class="result-name">拿捏者</h2>
+                    <p id="result-intro" class="result-intro">怎么样，被我拿捏了吧？</p>
+                </div>
+
+                <div class="result-card pixel-border" id="result-card">
+                    <div class="result-mode" id="result-mode"></div>
+
+                    <div class="result-desc-container">
+                        <p id="result-desc" class="result-desc"></p>
+                    </div>
+
+                    <div class="radar-section">
+                        <h3 class="section-title">◆ 15维度雷达图 ◆</h3>
+                        <div class="radar-container">
+                            <canvas id="radar-chart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="rankings-section">
+                        <h3 class="section-title">◆ 相似度排名 ◆</h3>
+                        <div id="rankings-list" class="rankings-list">
+                            <!-- 排名动态生成 -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="share-btn" class="pixel-btn primary">
+                        <span class="btn-icon">📷</span>
+                        <span>生成分享图</span>
+                    </button>
+                    <button id="restart-btn" class="pixel-btn secondary">
+                        <span class="btn-icon">↺</span>
+                        <span>重新测试</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 分享图模态框 -->
+    <div id="share-modal" class="modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content pixel-border">
+            <button class="modal-close">×</button>
+            <h3 class="modal-title">分享你的SBTI人格</h3>
+            <div id="share-preview" class="share-preview">
+                <!-- 分享图预览 -->
+            </div>
+            <button id="download-btn" class="pixel-btn primary">
+                <span>下载图片</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- CDN 依赖 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+    <!-- 应用脚本 -->
+    <script src="js/engine.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
