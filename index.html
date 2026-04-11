@@ -124,30 +124,58 @@
         <!-- 结果页 -->
         <section id="result-screen" class="screen">
             <div class="result-content">
-                <div class="result-header">
-                    <div class="result-badge pixel-border">
-                        <span id="result-code">CTRL</span>
+                <!-- 角色卡片主展示区 -->
+                <div class="character-showcase" id="character-showcase">
+                    <div class="character-card pixel-border">
+                        <div class="character-image-container">
+                            <div id="character-placeholder" class="character-placeholder">
+                                <span class="placeholder-text">?</span>
+                                <span class="placeholder-hint">生成图片中...</span>
+                            </div>
+                            <img id="character-image" src="" alt="人格形象" class="character-image" style="display: none;">
+                            <div class="character-frame">
+                                <div class="frame-corner top-left">◜</div>
+                                <div class="frame-corner top-right">◝</div>
+                                <div class="frame-corner bottom-left">◟</div>
+                                <div class="frame-corner bottom-right">◞</div>
+                            </div>
+                        </div>
+                        <div class="character-info">
+                            <div class="result-badge pixel-border">
+                                <span id="result-code">CTRL</span>
+                            </div>
+                            <h2 id="result-name" class="result-name">拿捏者</h2>
+                            <p id="result-intro" class="result-intro">怎么样，被我拿捏了吧？</p>
+                            <div class="personality-tags" id="personality-tags">
+                                <!-- 标签动态生成 -->
+                            </div>
+                        </div>
                     </div>
-                    <h2 id="result-name" class="result-name">拿捏者</h2>
-                    <p id="result-intro" class="result-intro">怎么样，被我拿捏了吧？</p>
                 </div>
 
-                <div class="result-card pixel-border" id="result-card">
-                    <div class="result-mode" id="result-mode"></div>
+                <div class="result-mode" id="result-mode"></div>
 
-                    <div class="result-desc-container">
-                        <p id="result-desc" class="result-desc"></p>
+                <!-- 详情标签页 -->
+                <div class="result-details">
+                    <div class="detail-tabs">
+                        <button class="tab-btn active" data-tab="desc">◆ 人格描述 ◆</button>
+                        <button class="tab-btn" data-tab="radar">◆ 维度分析 ◆</button>
+                        <button class="tab-btn" data-tab="rank">◆ 排名 ◆</button>
                     </div>
 
-                    <div class="radar-section">
-                        <h3 class="section-title">◆ 15维度雷达图 ◆</h3>
-                        <div class="radar-container">
+                    <div class="tab-content active" id="tab-desc">
+                        <div class="result-desc-container pixel-border">
+                            <p id="result-desc" class="result-desc"></p>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-radar">
+                        <div class="radar-container pixel-border">
                             <canvas id="radar-chart"></canvas>
                         </div>
                     </div>
 
-                    <div class="rankings-section">
-                        <h3 class="section-title">◆ 相似度排名 ◆</h3>
+                    <div class="tab-content" id="tab-rank">
                         <div id="rankings-list" class="rankings-list">
                             <!-- 排名动态生成 -->
                         </div>

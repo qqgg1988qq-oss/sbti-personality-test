@@ -306,6 +306,12 @@ function showResult() {
     DOM.result.intro.textContent = primary.intro;
     DOM.result.desc.textContent = primary.desc;
 
+    // 加载角色图片
+    loadCharacterImage(primary.code);
+
+    // 生成人格标签
+    generatePersonalityTags(primary, userLevels);
+
     // 模式提示
     DOM.result.mode.className = 'result-mode';
     if (mode === 'drunk') {
@@ -322,7 +328,136 @@ function showResult() {
     // 相似度排名（显示前3）
     renderRankings(rankings.slice(0, 3));
 
+    // 初始化标签页
+    initTabs();
+
     switchScreen('result');
+}
+
+/**
+ * 加载角色图片
+ * 图片命名格式: CODE-中文名.png
+ */
+function loadCharacterImage(code) {
+    const img = document.getElementById('character-image');
+    const placeholder = document.getElementById('character-placeholder');
+
+    // 特殊字符处理 (FU?K -> FU_K)
+    const sanitizedCode = code.replace(/\?/g, '_');
+
+    // 获取人格中文名
+    const typeNames = {
+        'CTRL': '拿捏者', 'ATM-er': '送钱者', 'Dior-s': '雕丝',
+        'BOSS': '领导者', 'THAN-K': '感恩者', 'OH-NO': '哦不人',
+        'GOGO': '行者', 'SEXY': '尤物', 'LOVE-R': '多情者',
+        'MUM': '妈妈', 'FAKE': '伪人', 'OG8K': '无所谓人',
+        'MALO': '吗喽', 'JOKE-R': '小丑', 'WOC!': '握草人',
+        'THIN-K': '思考者', 'SHIT': '愤世者', 'ZZZZ': '装死者',
+        'POOR': '贫困者', 'MONK': '僧人', 'IMSB': '傻者',
+        'SOLO': '孤儿', 'FU?K': '草者', 'DEAD': '死者',
+        'IMFW': '废物', 'HHHH': '傻乐者', 'DRUNK': '酒鬼',
+        'OJBK': '无所谓人'
+    };
+
+    const cnName = typeNames[code] || '';
+    const imagePath = `assets/characters/${sanitizedCode}-${cnName}.png`;
+
+    img.onload = function() {
+        img.style.display = 'block';
+        placeholder.style.display = 'none';
+    };
+
+    img.onerror = function() {
+        // 图片不存在时显示占位符
+        img.style.display = 'none';
+        placeholder.style.display = 'flex';
+        placeholder.querySelector('.placeholder-hint').textContent = '暂无形象图';
+    };
+
+    img.src = imagePath;
+}
+
+/**
+ * 生成人格标签
+ */
+function generatePersonalityTags(primary, userLevels) {
+    const tagsContainer = document.getElementById('personality-tags');
+    tagsContainer.innerHTML = '';
+
+    // 根据人格代码生成标签
+    const tagMap = {
+        'CTRL': ['控制欲强', '领导型', '完美主义'],
+        'ATM-er': ['付出型', '可靠', '老好人'],
+        'Dior-s': ['躺平', '哲学家', '反消费'],
+        'BOSS': ['野心家', '高效', '目标导向'],
+        'THAN-K': ['感恩', '正能量', '温暖'],
+        'OH-NO': ['焦虑', '谨慎', '风险规避'],
+        'GOGO': ['行动派', '执行力', '冲动'],
+        'SEXY': ['魅力', '自信', '吸引力'],
+        'LOVE-R': ['浪漫', '多情', '理想主义'],
+        'MUM': ['母性', '照顾者', '温暖'],
+        'FAKE': ['社交面具', '适应性强', '复杂'],
+        'OG8K': ['佛系', '随和', '无所谓'],
+        'MALO': ['猴子', '活泼', '不守规矩'],
+        'JOKE-R': ['幽默', '小丑', '开心果'],
+        'WOC!': ['震惊体', '围观', '不干涉'],
+        'THIN-K': ['思考者', '理性', '分析型'],
+        'SHIT': ['愤世', '行动派', '嘴硬心软'],
+        'ZZZZ': ['拖延症', '死线战士', '嗜睡'],
+        'POOR': ['专注', '极简', '资源集中'],
+        'MONK': ['无欲', '独处', '清净'],
+        'IMSB': ['自我怀疑', '犹豫', '内心戏'],
+        'SOLO': ['孤独', '独立', '自我保护'],
+        'FU?K': ['叛逆', '狂野', '生命力'],
+        'DEAD': ['虚无', '无欲', '淡定'],
+        'IMFW': ['敏感', '需要呵护', '珍宝'],
+        'HHHH': ['奇葩', '脑洞大', '不可预测'],
+        'DRUNK': ['酒鬼', '放纵', '热情']
+    };
+
+    const tags = tagMap[primary.code] || ['独特', '个性'];
+
+    tags.forEach(tagText => {
+        const tag = document.createElement('span');
+        tag.className = 'tag';
+        tag.textContent = tagText;
+        tagsContainer.appendChild(tag);
+    });
+}
+
+/**
+ * 初始化标签页
+ */
+function initTabs() {
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const targetTab = btn.dataset.tab;
+
+            // 切换按钮状态
+            tabBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            // 切换内容
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+                if (content.id === `tab-${targetTab}`) {
+                    content.classList.add('active');
+                }
+            });
+
+            // 如果切换到雷达图，需要刷新图表
+            if (targetTab === 'radar' && AppState.radarChart) {
+                AppState.radarChart.resize();
+            }
+        });
+    });
+
+    // 默认激活第一个标签
+    tabBtns[0]?.classList.add('active');
+    tabContents[0]?.classList.add('active');
 }
 
 /**
