@@ -362,6 +362,9 @@ function loadCharacterImage(code) {
     const cnName = typeNames[code] || '';
     const imagePath = `assets/characters/${sanitizedCode}-${cnName}.png`;
 
+    // 设置跨域属性，确保 html2canvas 可以捕获
+    img.crossOrigin = 'anonymous';
+
     img.onload = function() {
         img.style.display = 'block';
         placeholder.style.display = 'none';
@@ -579,25 +582,50 @@ function closeShareModal() {
  */
 async function generateShareImage() {
     try {
-        // 使用 html2canvas 捕获结果卡片
-        const canvas = await html2canvas(DOM.result.card, {
-            backgroundColor: '#3d3d3d',
+        // 临时隐藏占位符，确保只捕获实际显示的内容
+        const placeholder = document.getElementById('character-placeholder');
+        const charImage = document.getElementById('character-image');
+        const originalPlaceholderDisplay = placeholder.style.display;
+
+        // 如果图片还没加载好，使用占位符状态
+        if (charImage.style.display === 'none') {
+            placeholder.style.display = 'flex';
+        }
+
+        // 使用 html2canvas 捕获结果区域
+        const elementToCapture = document.querySelector('.result-content');
+        const canvas = await html2canvas(elementToCapture, {
+            backgroundColor: '#2d2d2d',
             scale: 2,
-            useCORS: true
+            useCORS: true,
+            allowTaint: true,
+            logging: false,
+            onclone: function(clonedDoc) {
+                // 在克隆的文档中确保样式正确
+                const clonedImg = clonedDoc.getElementById('character-image');
+                if (clonedImg) {
+                    clonedImg.crossOrigin = 'anonymous';
+                }
+            }
         });
+
+        // 恢复占位符状态
+        placeholder.style.display = originalPlaceholderDisplay;
 
         // 显示预览
         DOM.modal.preview.innerHTML = '';
         const img = document.createElement('img');
         img.src = canvas.toDataURL('image/png');
         img.alt = 'SBTI 人格测试结果';
+        img.style.maxWidth = '100%';
+        img.style.height = 'auto';
         DOM.modal.preview.appendChild(img);
 
         // 保存 canvas 引用供下载使用
         DOM.modal.preview.dataset.canvas = canvas.toDataURL('image/png');
     } catch (error) {
         console.error('生成分享图失败:', error);
-        DOM.modal.preview.innerHTML = '<p style="color: #ff6b6b;">生成图片失败，请重试</p>';
+        DOM.modal.preview.innerHTML = '<p style="color: #ff6b6b;">生成图片失败，请重试<br>错误: ' + error.message + '</p>';
     }
 }
 
